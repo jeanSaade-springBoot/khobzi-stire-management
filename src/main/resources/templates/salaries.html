@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Salaries</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body><header class="header"><div class="header-row"><h1>Monthly Salaries</h1><small>One record per employee/month</small></div></header><main class="container">
+<div class="alert success" th:if="${param.saved}">Salary saved.</div><div class="alert error" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+<section class="card"><h2>Record Salary</h2><form th:action="@{/salaries}" th:object="${salary}" method="post" class="grid">
+<div class="field full"><label>Employee</label><select th:field="*{employee}" required><option value="">Select employee</option><option th:each="e:${employees}" th:value="${e.id}" th:text="${e.fullName}"></option></select></div>
+<div class="field"><label>Salary Month</label><input type="date" th:field="*{salaryPeriod}" required></div>
+<div class="field"><label>Basic Salary</label><input type="number" step="0.01" min="0" th:field="*{basicSalary}" required></div>
+<div class="field"><label>Overtime</label><input type="number" step="0.01" min="0" th:field="*{overtimeAmount}"></div>
+<div class="field"><label>Bonus</label><input type="number" step="0.01" min="0" th:field="*{bonusAmount}"></div>
+<div class="field"><label>Deductions</label><input type="number" step="0.01" min="0" th:field="*{deductionAmount}"></div>
+<div class="field"><label>Advance Deduction</label><input type="number" step="0.01" min="0" th:field="*{advanceDeduction}"></div>
+<div class="field"><label>Paid Amount</label><input type="number" step="0.01" min="0" th:field="*{paidAmount}"></div>
+<div class="field"><label>Payment Date</label><input type="date" th:field="*{paymentDate}"></div>
+<div class="field full"><label>Notes</label><textarea th:field="*{notes}"></textarea></div><div class="full"><button class="primary-button">Save Salary</button></div></form></section>
+<section class="card"><h2>Salary History</h2><div class="list"><article class="list-card" th:each="s:${salaries}">
+<div class="list-top"><div><div class="title" th:text="${s.employee.fullName}">Employee</div><div class="muted" th:text="${#temporals.format(s.salaryPeriod,'MMMM yyyy')}">Month</div></div><div class="amount" th:text="${#numbers.formatDecimal(s.netSalary,1,2)}">0.00</div></div>
+<div class="details"><div class="detail"><span>Basic</span><b th:text="${s.basicSalary}">0</b></div><div class="detail"><span>Paid</span><b th:text="${s.paidAmount}">0</b></div><div class="detail"><span>Remaining</span><b th:text="${s.remainingAmount}">0</b></div><div class="detail"><span>Status</span><b th:text="${s.status}">PENDING</b></div></div>
+</article></div></section></main><div th:replace="~{fragments/nav :: bottomNav}"></div></body></html>

@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Employees</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body><header class="header"><div class="header-row"><h1>Employees</h1><small>Store team</small></div></header><main class="container">
+<div class="alert success" th:if="${param.saved}">Employee saved.</div>
+<section class="card"><h2>Add Employee</h2><form th:action="@{/employees}" th:object="${employee}" method="post" class="grid">
+<div class="field full"><label>Full Name</label><input th:field="*{fullName}" required></div>
+<div class="field"><label>Job Title</label><input th:field="*{jobTitle}"></div><div class="field"><label>Phone</label><input th:field="*{phone}"></div>
+<div class="field"><label>Joining Date</label><input type="date" th:field="*{joiningDate}"></div>
+<div class="field full"><label>Notes</label><textarea th:field="*{notes}"></textarea></div><div class="full"><button class="primary-button">Save Employee</button></div></form></section>
+<section class="card"><h2>Employees</h2><div class="list"><article class="list-card" th:each="e:${employees}">
+<div class="list-top"><div><div class="title" th:text="${e.fullName}">Name</div><div class="muted" th:text="${e.jobTitle}">Role</div></div><div th:text="${e.active?'Active':'Inactive'}"></div></div>
+<div class="details"><div class="detail"><span>Phone</span><b th:text="${e.phone?:'-'}">-</b></div><div class="detail"><span>Joined</span><b th:text="${e.joiningDate?:'-'}">-</b></div></div>
+</article></div></section></main><div th:replace="~{fragments/nav :: bottomNav}"></div></body></html>

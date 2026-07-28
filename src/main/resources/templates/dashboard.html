@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Khobzi Chat</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body>
+<header class="header">
+    <div class="header-row">
+
+        <a th:href="@{/}" class="home-btn">
+            🏠 Home
+        </a>
+
+        <div class="header-title">
+            <h1>Khobzi Chat</h1>
+            <small>Store Cost Management</small>
+        </div>
+
+    </div>
+</header>
+<main class="container">
+<section class="card"><h2>Cost Period</h2>
+<form method="get" th:action="@{/}" class="grid">
+<div class="field"><label>From</label><input type="date" name="fromDate" th:value="${report.fromDate}"></div>
+<div class="field"><label>To</label><input type="date" name="toDate" th:value="${report.toDate}"></div>
+<div class="full"><button class="primary-button">Calculate Cost</button></div>
+</form></section>
+<section class="card"><h2>Store Cost Summary</h2><div class="summary-grid">
+<div class="summary-box"><span>Purchases</span><strong th:text="${#numbers.formatDecimal(report.purchaseCost,1,2)}">0.00</strong></div>
+<div class="summary-box"><span>Salaries</span><strong th:text="${#numbers.formatDecimal(report.salaryCost,1,2)}">0.00</strong></div>
+<div class="summary-box"><span>Other Expenses</span><strong th:text="${#numbers.formatDecimal(report.otherExpenseCost,1,2)}">0.00</strong></div>
+<div class="summary-box total"><span>Total Store Cost</span><strong th:text="${#numbers.formatDecimal(report.totalStoreCost,1,2)}">0.00</strong></div>
+</div></section>
+<section class="card"><h2>Quick Actions</h2><div class="grid">
+<a class="primary-button" th:href="@{/purchases}">Add Purchase</a>
+<a class="primary-button" th:href="@{/expenses}">Add Expense</a>
+<a class="primary-button" th:href="@{/salaries}">Record Salary</a>
+<a class="primary-button" th:href="@{/employees}">Add Employee</a>
+</div></section>
+</main><div th:replace="~{fragments/nav :: bottomNav}"></div></body></html>

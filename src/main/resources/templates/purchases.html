@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Purchases</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body><header class="header"><div class="header-row"><h1>Purchases</h1><small>Daily materials</small></div></header>
+<main class="container">
+<div class="alert success" th:if="${param.saved}">Purchase saved.</div>
+<section class="card"><h2>Add Purchase</h2>
+<form th:action="@{/purchases}" th:object="${purchase}" method="post" class="grid">
+<div class="field full"><label>Item</label><select id="itemSelect" th:field="*{item}" required onchange="setUnit()">
+<option value="">Select item</option><option th:each="i:${items}" th:value="${i.id}" th:text="${i.name}" th:attr="data-unit=${i.defaultUnit}"></option></select></div>
+<div class="field"><label>Date</label><input type="date" th:field="*{purchaseDate}" required></div>
+<div class="field"><label>Unit</label><select id="unitSelect" th:field="*{unit}" required>
+<option value="">Select unit</option><option th:each="u:${units}" th:value="${u}" th:text="${u.label}"></option></select></div>
+<div class="field"><label>Quantity</label><input id="qty" type="number" step="0.001" min="0.001" th:field="*{quantity}" oninput="total()" required></div>
+<div class="field"><label>Unit Price</label><input id="price" type="number" step="0.01" min="0" th:field="*{unitPrice}" oninput="total()" required></div>
+<div class="field full"><label>Total</label><input id="totalDisplay" value="0.00" readonly></div>
+<div class="field"><label>Supplier</label><select th:field="*{supplier}"><option value="">No supplier</option><option th:each="s:${suppliers}" th:value="${s.id}" th:text="${s.name}"></option></select></div>
+<div class="field"><label>Payment</label><select th:field="*{paymentMethod}"><option th:each="p:${paymentMethods}" th:value="${p}" th:text="${p.label}"></option></select></div>
+<div class="field full"><label>Notes</label><textarea th:field="*{notes}"></textarea></div>
+<div class="full"><button class="primary-button">Save Purchase</button></div></form></section>
+<section class="card"><h2>Recent Purchases</h2><div class="list">
+<article class="list-card" th:each="p:${purchases}"><div class="list-top">
+<div><div class="title" th:text="${p.item.name}">Item</div><div class="muted" th:text="${p.purchaseDate}">Date</div></div>
+<div class="amount" th:text="${#numbers.formatDecimal(p.totalAmount,1,2)}">0.00</div></div>
+<div class="details"><div class="detail"><span>Quantity</span><b th:text="${p.quantity}">0</b></div>
+<div class="detail"><span>Unit</span><b th:text="${p.unit.label}">KG</b></div>
+<div class="detail"><span>Unit Price</span><b th:text="${p.unitPrice}">0</b></div>
+<div class="detail"><span>Payment</span><b th:text="${p.paymentMethod.label}">Cash</b></div></div>
+<form th:action="@{/purchases/{id}/delete(id=${p.id})}" method="post" style="margin-top:10px"><button class="danger-button" onclick="return confirm('Delete?')">Delete</button></form>
+</article></div></section></main><div th:replace="~{fragments/nav :: bottomNav}"></div>
+<script>
+function setUnit(){const s=document.getElementById('itemSelect'),o=s.options[s.selectedIndex];if(o.dataset.unit)document.getElementById('unitSelect').value=o.dataset.unit}
+function total(){const q=Number(document.getElementById('qty').value||0),p=Number(document.getElementById('price').value||0);document.getElementById('totalDisplay').value=(q*p).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2})}
+</script></body></html>
